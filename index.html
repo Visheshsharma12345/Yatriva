@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="Yatriva - Your journey to incredible India. Explore historic places, spiritual sites, romantic destinations, and authentic experiences.">
+    <meta name="theme-color" content="#ff6b35">
+    <title>Yatriva - Your Journey to Incredible India</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+</head>
+<body>
+    <!-- Language Selection Popup -->
+    <div id="languageModal" class="modal">
+        <div class="modal-content">
+            <h2 data-translate="selectLanguage">Select Your Language</h2>
+            <div class="language-grid">
+                <button class="lang-btn" onclick="setLanguage('en')">
+                    <span class="flag">🇬🇧</span>
+                    <span>English</span>
+                </button>
+                <button class="lang-btn" onclick="setLanguage('fr')">
+                    <span class="flag">🇫🇷</span>
+                    <span>Français</span>
+                </button>
+                <button class="lang-btn" onclick="setLanguage('es')">
+                    <span class="flag">🇪🇸</span>
+                    <span>Español</span>
+                </button>
+                <button class="lang-btn" onclick="setLanguage('de')">
+                    <span class="flag">🇩🇪</span>
+                    <span>Deutsch</span>
+                </button>
+                <button class="lang-btn" onclick="setLanguage('ja')">
+                    <span class="flag">🇯🇵</span>
+                    <span>日本語</span>
+                </button>
+                <button class="lang-btn" onclick="setLanguage('zh')">
+                    <span class="flag">🇨🇳</span>
+                    <span>中文</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-plane-departure"></i>
+                <span data-translate="siteName">Yatriva</span>
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="#home" data-translate="home">Home</a></li>
+                <li><a href="#destinations" data-translate="destinations">Destinations</a></li>
+                <li><a href="#packages" data-translate="packages">Packages</a></li>
+                <li><a href="#about" data-translate="about">About</a></li>
+                <li><a href="#contact" data-translate="contact">Contact</a></li>
+                <li><button class="lang-toggle" onclick="openLanguageModal()"><i class="fas fa-globe"></i></button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Video -->
+    <section id="home" class="hero">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="https://cdn.coverr.co/videos/coverr-aerial-view-of-taj-mahal-6324/1080p.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge" data-aos="fade-down">✨ India's Premier Travel Experience</div>
+            <h1 data-translate="heroTitle" data-aos="fade-up" data-aos-delay="200">Discover the Magic of India</h1>
+            <p data-translate="heroSubtitle" data-aos="fade-up" data-aos-delay="400">Experience Historic Monuments, Vibrant Culture & Breathtaking Landscapes</p>
+            <div class="hero-buttons" data-aos="fade-up" data-aos-delay="600">
+                <button class="cta-btn primary" data-translate="exploreNow">Explore Now</button>
+                <button class="cta-btn secondary"><i class="fas fa-play"></i> <span data-translate="watchVideo">Watch Video</span></button>
+            </div>
+            <div class="hero-stats" data-aos="fade-up" data-aos-delay="800">
+                <div class="stat">
+                    <h3>50K+</h3>
+                    <p data-translate="happyTravelers">Happy Travelers</p>
+                </div>
+                <div class="stat">
+                    <h3>200+</h3>
+                    <p data-translate="destinations">Destinations</p>
+                </div>
+                <div class="stat">
+                    <h3>4.9★</h3>
+                    <p data-translate="rating">Rating</p>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+        </div>
+    </section>
+
+    <!-- Historic Places Gallery -->
+    <section id="destinations" class="destinations">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle" data-translate="explore">Explore</span>
+                <h2 class="section-title" data-translate="historicPlaces">Historic Places of India</h2>
+                <p class="section-description" data-translate="historicDesc">Discover the rich heritage and magnificent monuments across India</p>
+            </div>
+            
+            <!-- Filter Tabs -->
+            <div class="filter-tabs" data-aos="fade-up" data-aos-delay="100">
+                <button class="filter-btn active" data-filter="all" data-translate="allPlaces">All Places</button>
+                <button class="filter-btn" data-filter="monuments" data-translate="monuments">Monuments</button>
+                <button class="filter-btn" data-filter="temples" data-translate="temples">Temples</button>
+                <button class="filter-btn" data-filter="forts" data-translate="forts">Forts & Palaces</button>
+                <button class="filter-btn" data-filter="nature" data-translate="nature">Nature</button>
+            </div>
+
+            <div class="places-grid">
+                <!-- Taj Mahal -->
+                <div class="place-card" data-category="monuments" data-aos="zoom-in" data-aos-delay="100" onclick="openPlaceModal('tajMahal')">
+                    <div class="place-image">
+                        <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523" alt="Taj Mahal">
+                        <div class="place-overlay">
+                            <div class="place-info">
+                                <h3>Taj Mahal</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Agra, Uttar Pradesh</p>
+                            </div>
+                            <div class="place-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Red Fort -->
+                <div class="place-card" data-category="forts" data-aos="zoom-in" data-aos-delay="150" onclick="openPlaceModal('redFort')">
+                    <div class="place-image">
+                        <img src="https://images.unsplash.com/photo-1597074866923-dc0589150358" alt="Red Fort">
+                        <div class="place-overlay">
+                            <div class="place-info">
+                                <h3>Red Fort</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Delhi</p>
+                            </div>
+                            <div class="place-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hawa Mahal -->
+                <div class="place-card" data-category="forts" data-aos="zoom-in" data-aos-delay="200" onclick="openPlaceModal('hawaMahal')">
+                    <div class="place-image">
+                        <img src="https://images.unsplash.com/photo-1599661046289-e31897846e41" alt="Hawa Mahal">
+                        <div class="place-overlay">
+                            <div class="place-info">
+                                <h3>Hawa Mahal</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Jaipur, Rajasthan</p>
+                            </div>
+                            <div class="place-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Golden Temple -->
+                <div class="place-card" data-category="temples" data-aos="zoom-in" data-aos-delay="250" onclick="openPlaceModal('goldenTemple')">
+                    <div class="place-image">
+                        <img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d" alt="Golden Temple">
+                        <div class="place-overlay">
+                            <div class="place-info">
+                                <h3>Golden Temple</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Amritsar, Punjab</p>
+                            </div>
+                            <div class="place-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Qutub Minar -->
+                <div class="place-card" data-category="monuments" data-aos="zoom-in" data-aos-delay="300" onclick="openPlaceModal('qutubMinar')">
+                    <div class="place-image">
+                        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5" alt="Qutub Minar">
+                        <div class="place-overlay">
+                            <div class="place-info">
+                                <h3>Qutub Minar</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Delhi</p>
+                            </div>
+                            <div class="place-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mysore Palace -->
+                <div class="place-card" data-category="forts" data-aos="zoom-in" data-aos-delay="100" onclick="openPlaceModal('mysorePalace')">
+                    <div class="place-image">
+                        <img src="https://images.unsplash.com/photo-1609137144813-7d9921338f24" alt="Mysore Palace">
+                        <div class="place-overlay">
+                            <div class="place-info">
+                                <h3>Mysore Palace</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Mysore, Karnataka</p>
+                            </div>
+                            <div class="place-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Konark Sun Temple -->
+                <div class="place-card" data-category="temples" data-aos="zoom-in" data-aos-delay="150" onclick="openPlaceModal('konark')">
+                    <div class="place-image">
+                        <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220" alt="Konark Temple">
+                        <div class="place-overlay">
+                            <div class="place-info">
+                                <h3>Konark Sun Temple</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Konark, Odisha</p>
+                            </div>
+                            <div class="place-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gateway of India -->
+                <div class="place-card" data-category="monuments" data-aos="zoom-in" data-aos-delay="200" onclick="openPlaceModal('gateway')">
+                    <div class="place-image">
+                        <img src="https://images.unsplash.com/photo-1566552881560-0be862a7c445" alt="Gateway of India">
+                        <div class="place-overlay">
+                            <div class="place-info">
+                                <h3>Gateway of India</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Mumbai, Maharashtra</p>
+                            </div>
+                            <div class="place-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ajanta Caves -->
+                <div class="place-card" data-category="monuments" data-aos="zoom-in" data-aos-delay="250" onclick="openPlaceModal('ajanta')">
+                    <div class="place-image">
+                        <img src="https://images.unsplash.com/photo-1609137144813-7d9921338f24" alt="Ajanta Caves">
+                        <div class="place-overlay">
+                            <div class="place-info">
+                                <h3>Ajanta Caves</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Aurangabad, Maharashtra</p>
+                            </div>
+                            <div class="place-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meenakshi Temple -->
+                <div class="place-card" data-category="temples" data-aos="zoom-in" data-aos-delay="300" onclick="openPlaceModal('meenakshi')">
+                    <div class="place-image">
+                        <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220" alt="Meenakshi Temple">
+                        <div class="place-overlay">
+                            <div class="place-info">
+                                <h3>Meenakshi Temple</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Madurai, Tamil Nadu</p>
+                            </div>
+                            <div class="place-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kerala Backwaters -->
+                <div class="place-card" data-category="nature" data-aos="zoom-in" data-aos-delay="100" onclick="openPlaceModal('kerala')">
+                    <div class="place-image">
+                        <img src="https://images.unsplash.com/photo-1609920658906-8223bd289001" alt="Kerala">
+                        <div class="place-overlay">
+                            <div class="place-info">
+                                <h3>Kerala Backwaters</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Kerala</p>
+                            </div>
+                            <div class="place-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Varanasi Ghats -->
+                <div class="place-card" data-category="temples" data-aos="zoom-in" data-aos-delay="150" onclick="openPlaceModal('varanasi')">
+                    <div class="place-image">
+                        <img src="https://images.unsplash.com/photo-1587135941948-670b381f08ce" alt="Varanasi">
+                        <div class="place-overlay">
+                            <div class="place-info">
+                                <h3>Varanasi Ghats</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Varanasi, Uttar Pradesh</p>
+                            </div>
+                            <div class="place-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Krishna Janmabhoomi -->
+                <div class="place-card" data-category="temples" data-aos="zoom-in" data-aos-delay="200" onclick="openPlaceModal('krishnaJanmabhoomi')">
+                    <div class="place-image">
+                        <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220" alt="Krishna Janmabhoomi">
+                        <div class="place-overlay">
+                            <div class="place-info">
+                                <h3>Krishna Janmabhoomi</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Mathura, Uttar Pradesh</p>
+                            </div>
+                            <div class="place-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dwarkadhish Temple -->
+                <div class="place-card" data-category="temples" data-aos="zoom-in" data-aos-delay="250" onclick="openPlaceModal('dwarkadhish')">
+                    <div class="place-image">
+                        <img src="https://images.unsplash.com/photo-1609137144813-7d9921338f24" alt="Dwarkadhish Temple">
+                        <div class="place-overlay">
+                            <div class="place-info">
+                                <h3>Dwarkadhish Temple</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Mathura, Uttar Pradesh</p>
+                            </div>
+                            <div class="place-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- India Gate -->
+                <div class="place-card" data-category="monuments" data-aos="zoom-in" data-aos-delay="100" onclick="openPlaceModal('indiaGate')">
+                    <div class="place-image">
+                        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5" alt="India Gate">
+                        <div class="place-overlay">
+                            <div class="place-info">
+                                <h3>India Gate</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Delhi</p>
+                            </div>
+                            <div class="place-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lotus Temple -->
+                <div class="place-card" data-category="temples" data-aos="zoom-in" data-aos-delay="150" onclick="openPlaceModal('lotusTemple')">
+                    <div class="place-image">
+                        <img src="https://images.unsplash.com/photo-1597074866923-dc0589150358" alt="Lotus Temple">
+                        <div class="place-overlay">
+                            <div class="place-info">
+                                <h3>Lotus Temple</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Delhi</p>
+                            </div>
+                            <div class="place-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Humayun's Tomb -->
+                <div class="place-card" data-category="monuments" data-aos="zoom-in" data-aos-delay="200" onclick="openPlaceModal('humayunTomb')">
+                    <div class="place-image">
+                        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5" alt="Humayun's Tomb">
+                        <div class="place-overlay">
+                            <div class="place-info">
+                                <h3>Humayun's Tomb</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Delhi</p>
+                            </div>
+                            <div class="place-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Akshardham Temple -->
+                <div class="place-card" data-category="temples" data-aos="zoom-in" data-aos-delay="250" onclick="openPlaceModal('akshardham')">
+                    <div class="place-image">
+                        <img src="https://images.unsplash.com/photo-1609137144813-7d9921338f24" alt="Akshardham">
+                        <div class="place-overlay">
+                            <div class="place-info">
+                                <h3>Akshardham Temple</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Delhi</p>
+                            </div>
+                            <div class="place-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jama Masjid -->
+                <div class="place-card" data-category="monuments" data-aos="zoom-in" data-aos-delay="300" onclick="openPlaceModal('jamaMasjid')">
+                    <div class="place-image">
+                        <img src="https://images.unsplash.com/photo-1597074866923-dc0589150358" alt="Jama Masjid">
+                        <div class="place-overlay">
+                            <div class="place-info">
+                                <h3>Jama Masjid</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Delhi</p>
+                            </div>
+                            <div class="place-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Govardhan Hill -->
+                <div class="place-card" data-category="nature" data-aos="zoom-in" data-aos-delay="100" onclick="openPlaceModal('govardhan')">
+                    <div class="place-image">
+                        <img src="https://images.unsplash.com/photo-1585126289962-c1e2d8e8e1e5" alt="Govardhan Hill">
+                        <div class="place-overlay">
+                            <div class="place-info">
+                                <h3>Govardhan Hill</h3>
+                                <p><i class="fas fa-map-marker-alt"></i> Mathura, Uttar Pradesh</p>
+                            </div>
+                            <div class="place-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Place Details Modal -->
+    <div id="placeModal" class="place-modal">
+        <div class="modal-backdrop" onclick="closePlaceModal()"></div>
+        <div class="place-modal-content">
+            <button class="modal-close" onclick="closePlaceModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-image">
+                <img id="modalImage" src="" alt="">
+            </div>
+            <div class="modal-details">
+                <div class="modal-header">
+                    <h2 id="modalTitle"></h2>
+                    <p class="modal-location"><i class="fas fa-map-marker-alt"></i> <span id="modalLocation"></span></p>
+                </div>
+                <div class="modal-body">
+                    <div class="info-section">
+                        <h3><i class="fas fa-info-circle"></i> <span data-translate="about">About</span></h3>
+                        <p id="modalAbout"></p>
+                    </div>
+                    <div class="info-section">
+                        <h3><i class="fas fa-history"></i> <span data-translate="history">History</span></h3>
+                        <p id="modalHistory"></p>
+                    </div>
+                    <div class="info-section">
+                        <h3><i class="fas fa-star"></i> <span data-translate="specialty">Specialty</span></h3>
+                        <p id="modalSpecialty"></p>
+                    </div>
+                    <div class="info-section">
+                        <h3><i class="fas fa-award"></i> <span data-translate="whyFamous">Why Famous</span></h3>
+                        <p id="modalFamous"></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="cta-btn primary" data-translate="bookTour">Book a Tour</button>
+                        <button class="cta-btn secondary" data-translate="viewGallery">View Gallery</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Showcase -->
+    <section class="video-showcase">
+        <div class="container">
+            <div class="video-content" data-aos="fade-right">
+                <span class="section-subtitle" data-translate="experience">Experience</span>
+                <h2 data-translate="videoTitle">India Like Never Before</h2>
+                <p data-translate="videoDesc">Immerse yourself in the colors, sounds, and flavors of incredible India. Watch our travelers share their unforgettable journeys.</p>
+                <button class="cta-btn primary" data-translate="startJourney">Start Your Journey</button>
+            </div>
+            <div class="video-wrapper" data-aos="fade-left">
+                <video controls poster="https://images.unsplash.com/photo-1524492412937-b28074a5d7da">
+                    <source src="https://cdn.coverr.co/videos/coverr-indian-temple-architecture-9142/1080p.mp4" type="video/mp4">
+                </video>
+                <div class="play-overlay">
+                    <i class="fas fa-play"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spiritual Places Section -->
+    <section class="spiritual-places">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle" data-translate="spiritual">Spiritual</span>
+                <h2 class="section-title" data-translate="spiritualJourney">Spiritual Journey</h2>
+                <p class="section-description" data-translate="spiritualDesc">Discover India's sacred sites and experience profound spiritual awakening</p>
+            </div>
+
+            <div class="spiritual-grid">
+                <!-- Varanasi -->
+                <div class="spiritual-card" data-aos="fade-up" data-aos-delay="100" onclick="openPlaceModal('varanasi')">
+                    <div class="spiritual-image">
+                        <img src="https://images.unsplash.com/photo-1587135941948-670b381f08ce" alt="Varanasi">
+                        <div class="spiritual-badge">
+                            <i class="fas fa-om"></i>
+                        </div>
+                    </div>
+                    <div class="spiritual-content">
+                        <h3>Varanasi</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Uttar Pradesh</p>
+                        <p class="description" data-translate="varanasiSpiritual">The holiest city in Hinduism, witness the sacred Ganga Aarti ceremony</p>
+                        <div class="spiritual-tags">
+                            <span data-translate="hinduism">Hinduism</span>
+                            <span data-translate="ganges">Ganges</span>
+                            <span data-translate="aarti">Aarti</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Golden Temple -->
+                <div class="spiritual-card" data-aos="fade-up" data-aos-delay="200" onclick="openPlaceModal('goldenTemple')">
+                    <div class="spiritual-image">
+                        <img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d" alt="Golden Temple">
+                        <div class="spiritual-badge">
+                            <i class="fas fa-praying-hands"></i>
+                        </div>
+                    </div>
+                    <div class="spiritual-content">
+                        <h3>Golden Temple</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Amritsar, Punjab</p>
+                        <p class="description" data-translate="goldenTempleSpiritual">Sikhism's holiest shrine, experience divine peace and free community kitchen</p>
+                        <div class="spiritual-tags">
+                            <span data-translate="sikhism">Sikhism</span>
+                            <span data-translate="langar">Langar</span>
+                            <span data-translate="peace">Peace</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bodh Gaya -->
+                <div class="spiritual-card" data-aos="fade-up" data-aos-delay="300" onclick="openSpiritualModal('bodhGaya')">
+                    <div class="spiritual-image">
+                        <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220" alt="Bodh Gaya">
+                        <div class="spiritual-badge">
+                            <i class="fas fa-dharmachakra"></i>
+                        </div>
+                    </div>
+                    <div class="spiritual-content">
+                        <h3>Bodh Gaya</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Bihar</p>
+                        <p class="description" data-translate="bodhGayaSpiritual">Where Buddha attained enlightenment under the Bodhi Tree</p>
+                        <div class="spiritual-tags">
+                            <span data-translate="buddhism">Buddhism</span>
+                            <span data-translate="enlightenment">Enlightenment</span>
+                            <span data-translate="meditation">Meditation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rishikesh -->
+                <div class="spiritual-card" data-aos="fade-up" data-aos-delay="100" onclick="openSpiritualModal('rishikesh')">
+                    <div class="spiritual-image">
+                        <img src="https://images.unsplash.com/photo-1585126289962-c1e2d8e8e1e5" alt="Rishikesh">
+                        <div class="spiritual-badge">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                    </div>
+                    <div class="spiritual-content">
+                        <h3>Rishikesh</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Uttarakhand</p>
+                        <p class="description" data-translate="rishikeshSpiritual">Yoga capital of the world, nestled in the Himalayan foothills</p>
+                        <div class="spiritual-tags">
+                            <span data-translate="yoga">Yoga</span>
+                            <span data-translate="meditation">Meditation</span>
+                            <span data-translate="ashrams">Ashrams</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tirupati -->
+                <div class="spiritual-card" data-aos="fade-up" data-aos-delay="200" onclick="openSpiritualModal('tirupati')">
+                    <div class="spiritual-image">
+                        <img src="https://images.unsplash.com/photo-1609137144813-7d9921338f24" alt="Tirupati">
+                        <div class="spiritual-badge">
+                            <i class="fas fa-om"></i>
+                        </div>
+                    </div>
+                    <div class="spiritual-content">
+                        <h3>Tirupati Balaji</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Andhra Pradesh</p>
+                        <p class="description" data-translate="tirupatiSpiritual">World's richest temple, dedicated to Lord Venkateswara</p>
+                        <div class="spiritual-tags">
+                            <span data-translate="hinduism">Hinduism</span>
+                            <span data-translate="pilgrimage">Pilgrimage</span>
+                            <span data-translate="blessings">Blessings</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ajmer Sharif -->
+                <div class="spiritual-card" data-aos="fade-up" data-aos-delay="300" onclick="openSpiritualModal('ajmerSharif')">
+                    <div class="spiritual-image">
+                        <img src="https://images.unsplash.com/photo-1597074866923-dc0589150358" alt="Ajmer Sharif">
+                        <div class="spiritual-badge">
+                            <i class="fas fa-mosque"></i>
+                        </div>
+                    </div>
+                    <div class="spiritual-content">
+                        <h3>Ajmer Sharif Dargah</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Rajasthan</p>
+                        <p class="description" data-translate="ajmerSpiritual">Sufi shrine of Khwaja Moinuddin Chishti, symbol of communal harmony</p>
+                        <div class="spiritual-tags">
+                            <span data-translate="sufism">Sufism</span>
+                            <span data-translate="islam">Islam</span>
+                            <span data-translate="harmony">Harmony</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Anandpur Sahib -->
+                <div class="spiritual-card" data-aos="fade-up" data-aos-delay="100" onclick="openSpiritualModal('anandpurSahib')">
+                    <div class="spiritual-image">
+                        <img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d" alt="Anandpur Sahib">
+                        <div class="spiritual-badge">
+                            <i class="fas fa-praying-hands"></i>
+                        </div>
+                    </div>
+                    <div class="spiritual-content">
+                        <h3>Anandpur Sahib</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Punjab</p>
+                        <p class="description" data-translate="anandpurSpiritual">Birthplace of Khalsa, one of the holiest Sikh pilgrimage sites</p>
+                        <div class="spiritual-tags">
+                            <span data-translate="sikhism">Sikhism</span>
+                            <span data-translate="khalsa">Khalsa</span>
+                            <span data-translate="heritage">Heritage</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hemkund Sahib -->
+                <div class="spiritual-card" data-aos="fade-up" data-aos-delay="200" onclick="openSpiritualModal('hemkundSahib')">
+                    <div class="spiritual-image">
+                        <img src="https://images.unsplash.com/photo-1585126289962-c1e2d8e8e1e5" alt="Hemkund Sahib">
+                        <div class="spiritual-badge">
+                            <i class="fas fa-praying-hands"></i>
+                        </div>
+                    </div>
+                    <div class="spiritual-content">
+                        <h3>Hemkund Sahib</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Uttarakhand</p>
+                        <p class="description" data-translate="hemkundSpiritual">High-altitude Sikh shrine at 4,632 meters, surrounded by seven peaks</p>
+                        <div class="spiritual-tags">
+                            <span data-translate="sikhism">Sikhism</span>
+                            <span data-translate="mountains">Mountains</span>
+                            <span data-translate="pilgrimage">Pilgrimage</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jama Masjid Delhi -->
+                <div class="spiritual-card" data-aos="fade-up" data-aos-delay="300" onclick="openPlaceModal('jamaMasjid')">
+                    <div class="spiritual-image">
+                        <img src="https://images.unsplash.com/photo-1597074866923-dc0589150358" alt="Jama Masjid">
+                        <div class="spiritual-badge">
+                            <i class="fas fa-mosque"></i>
+                        </div>
+                    </div>
+                    <div class="spiritual-content">
+                        <h3>Jama Masjid</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Delhi</p>
+                        <p class="description" data-translate="jamaMasjidSpiritual">India's largest mosque, built by Shah Jahan, architectural marvel</p>
+                        <div class="spiritual-tags">
+                            <span data-translate="islam">Islam</span>
+                            <span data-translate="architecture">Architecture</span>
+                            <span data-translate="mughal">Mughal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Basilica of Bom Jesus -->
+                <div class="spiritual-card" data-aos="fade-up" data-aos-delay="100" onclick="openSpiritualModal('bomJesus')">
+                    <div class="spiritual-image">
+                        <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07" alt="Basilica">
+                        <div class="spiritual-badge">
+                            <i class="fas fa-cross"></i>
+                        </div>
+                    </div>
+                    <div class="spiritual-content">
+                        <h3>Basilica of Bom Jesus</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Goa</p>
+                        <p class="description" data-translate="bomJesusSpiritual">UNESCO site holding mortal remains of St. Francis Xavier</p>
+                        <div class="spiritual-tags">
+                            <span data-translate="christianity">Christianity</span>
+                            <span data-translate="unesco">UNESCO</span>
+                            <span data-translate="baroque">Baroque</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meenakshi Temple -->
+                <div class="spiritual-card" data-aos="fade-up" data-aos-delay="200" onclick="openPlaceModal('meenakshi')">
+                    <div class="spiritual-image">
+                        <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220" alt="Meenakshi Temple">
+                        <div class="spiritual-badge">
+                            <i class="fas fa-om"></i>
+                        </div>
+                    </div>
+                    <div class="spiritual-content">
+                        <h3>Meenakshi Temple</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Tamil Nadu</p>
+                        <p class="description" data-translate="meenakshiSpiritual">Ancient temple with 14 gopurams, dedicated to Goddess Meenakshi</p>
+                        <div class="spiritual-tags">
+                            <span data-translate="hinduism">Hinduism</span>
+                            <span data-translate="dravidian">Dravidian</span>
+                            <span data-translate="ancient">Ancient</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fatehpur Sikri -->
+                <div class="spiritual-card" data-aos="fade-up" data-aos-delay="300" onclick="openSpiritualModal('fatehpurSikri')">
+                    <div class="spiritual-image">
+                        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5" alt="Fatehpur Sikri">
+                        <div class="spiritual-badge">
+                            <i class="fas fa-mosque"></i>
+                        </div>
+                    </div>
+                    <div class="spiritual-content">
+                        <h3>Fatehpur Sikri</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Uttar Pradesh</p>
+                        <p class="description" data-translate="fatehpurSpiritual">Mughal capital with Jama Masjid and Buland Darwaza</p>
+                        <div class="spiritual-tags">
+                            <span data-translate="islam">Islam</span>
+                            <span data-translate="unesco">UNESCO</span>
+                            <span data-translate="mughal">Mughal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kedarnath -->
+                <div class="spiritual-card" data-aos="fade-up" data-aos-delay="100" onclick="openSpiritualModal('kedarnath')">
+                    <div class="spiritual-image">
+                        <img src="https://images.unsplash.com/photo-1585126289962-c1e2d8e8e1e5" alt="Kedarnath">
+                        <div class="spiritual-badge">
+                            <i class="fas fa-om"></i>
+                        </div>
+                    </div>
+                    <div class="spiritual-content">
+                        <h3>Kedarnath Temple</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Uttarakhand</p>
+                        <p class="description" data-translate="kedarnathSpiritual">One of 12 Jyotirlingas, highest Shiva temple in Himalayas</p>
+                        <div class="spiritual-tags">
+                            <span data-translate="hinduism">Hinduism</span>
+                            <span data-translate="charDham">Char Dham</span>
+                            <span data-translate="shiva">Shiva</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tour Packages -->
+    <section id="packages" class="packages">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle" data-translate="discover">Discover</span>
+                <h2 class="section-title" data-translate="tourPackages">Tour Packages</h2>
+                <p class="section-description" data-translate="packagesDesc">Carefully curated experiences for every type of traveler</p>
+            </div>
+
+            <!-- Package Tabs -->
+            <div class="package-tabs" data-aos="fade-up" data-aos-delay="100">
+                <button class="package-tab active" data-tab="all" data-translate="allPackages">All Packages</button>
+                <button class="package-tab" data-tab="honeymoon" data-translate="honeymoonPackages">Honeymoon</button>
+                <button class="package-tab" data-tab="adventure" data-translate="adventurePackages">Adventure</button>
+                <button class="package-tab" data-tab="cultural" data-translate="culturalPackages">Cultural</button>
+            </div>
+
+            <div class="packages-grid">
+            <div class="packages-grid">
+                <!-- Golden Triangle -->
+                <div class="package-card" data-category="cultural" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="package-badge" data-translate="popular">Popular</div>
+                    <div class="package-image">
+                        <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da" alt="Golden Triangle">
+                    </div>
+                    <h3 data-translate="goldenTriangle">Golden Triangle Tour</h3>
+                    <p class="duration"><i class="fas fa-clock"></i> <span data-translate="days7">7 Days / 6 Nights</span></p>
+                    <p class="price">$899</p>
+                    <ul class="package-features">
+                        <li data-translate="feature1">Delhi - Agra - Jaipur</li>
+                        <li data-translate="feature2">All accommodations included</li>
+                        <li data-translate="feature3">Professional guide</li>
+                        <li data-translate="feature4">Airport transfers</li>
+                    </ul>
+                    <button class="book-btn" data-translate="bookNow">Book Now</button>
+                </div>
+
+                <!-- Honeymoon Package 1 -->
+                <div class="package-card romantic" data-category="honeymoon" data-aos="zoom-in" data-aos-delay="150">
+                    <div class="package-badge romantic-badge">💕 <span data-translate="honeymoon">Honeymoon</span></div>
+                    <div class="package-image">
+                        <img src="https://images.unsplash.com/photo-1609920658906-8223bd289001" alt="Kerala Honeymoon">
+                    </div>
+                    <h3 data-translate="keralaRomance">Kerala Romance Package</h3>
+                    <p class="duration"><i class="fas fa-clock"></i> <span data-translate="days8">8 Days / 7 Nights</span></p>
+                    <p class="price">$1,499</p>
+                    <ul class="package-features">
+                        <li data-translate="honeyFeature1">Private houseboat stay</li>
+                        <li data-translate="honeyFeature2">Candlelight dinner</li>
+                        <li data-translate="honeyFeature3">Couple spa sessions</li>
+                        <li data-translate="honeyFeature4">Beach resort stay</li>
+                        <li data-translate="honeyFeature5">Romantic decorations</li>
+                    </ul>
+                    <button class="book-btn romantic-btn" data-translate="bookNow">Book Now</button>
+                </div>
+
+                <!-- Spiritual India -->
+                <div class="package-card" data-category="cultural" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="package-badge" data-translate="bestseller">Bestseller</div>
+                    <div class="package-image">
+                        <img src="https://images.unsplash.com/photo-1587135941948-670b381f08ce" alt="Spiritual India">
+                    </div>
+                    <h3 data-translate="spiritualIndia">Spiritual India</h3>
+                    <p class="duration"><i class="fas fa-clock"></i> <span data-translate="days10">10 Days / 9 Nights</span></p>
+                    <p class="price">$1,299</p>
+                    <ul class="package-features">
+                        <li data-translate="feature5">Varanasi - Rishikesh - Haridwar</li>
+                        <li data-translate="feature6">Yoga & meditation sessions</li>
+                        <li data-translate="feature7">Temple visits</li>
+                        <li data-translate="feature8">Cultural experiences</li>
+                    </ul>
+                    <button class="book-btn" data-translate="bookNow">Book Now</button>
+                </div>
+
+                <!-- Desert Romance -->
+                <div class="package-card romantic" data-category="honeymoon" data-aos="zoom-in" data-aos-delay="250">
+                    <div class="package-badge romantic-badge">💕 <span data-translate="honeymoon">Honeymoon</span></div>
+                    <div class="package-image">
+                        <img src="https://images.unsplash.com/photo-1609137144813-7d9921338f24" alt="Rajasthan Desert">
+                    </div>
+                    <h3 data-translate="desertRomance">Rajasthan Desert Romance</h3>
+                    <p class="duration"><i class="fas fa-clock"></i> <span data-translate="days6">6 Days / 5 Nights</span></p>
+                    <p class="price">$1,699</p>
+                    <ul class="package-features">
+                        <li data-translate="desertFeature1">Luxury desert camp</li>
+                        <li data-translate="desertFeature2">Private bonfire night</li>
+                        <li data-translate="desertFeature3">Camel safari for two</li>
+                        <li data-translate="desertFeature4">Palace hotel stay</li>
+                        <li data-translate="desertFeature5">Stargazing experience</li>
+                    </ul>
+                    <button class="book-btn romantic-btn" data-translate="bookNow">Book Now</button>
+                </div>
+
+                <!-- Royal Rajasthan -->
+                <div class="package-card" data-category="cultural" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="package-image">
+                        <img src="https://images.unsplash.com/photo-1599661046289-e31897846e41" alt="Royal Rajasthan">
+                    </div>
+                    <h3 data-translate="royalRajasthan">Royal Rajasthan</h3>
+                    <p class="duration"><i class="fas fa-clock"></i> <span data-translate="days12">12 Days / 11 Nights</span></p>
+                    <p class="price">$1,599</p>
+                    <ul class="package-features">
+                        <li data-translate="feature9">Jaipur - Udaipur - Jodhpur</li>
+                        <li data-translate="feature10">Palace hotels stay</li>
+                        <li data-translate="feature11">Desert safari</li>
+                        <li data-translate="feature12">Cultural performances</li>
+                    </ul>
+                    <button class="book-btn" data-translate="bookNow">Book Now</button>
+                </div>
+
+                <!-- Himalayan Honeymoon -->
+                <div class="package-card romantic" data-category="honeymoon" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="package-badge romantic-badge">💕 <span data-translate="honeymoon">Honeymoon</span></div>
+                    <div class="package-image">
+                        <img src="https://images.unsplash.com/photo-1585126289962-c1e2d8e8e1e5" alt="Himalayan Honeymoon">
+                    </div>
+                    <h3 data-translate="himalayanHoneymoon">Himalayan Honeymoon</h3>
+                    <p class="duration"><i class="fas fa-clock"></i> <span data-translate="days7">7 Days / 6 Nights</span></p>
+                    <p class="price">$1,399</p>
+                    <ul class="package-features">
+                        <li data-translate="hillFeature1">Mountain resort stay</li>
+                        <li data-translate="hillFeature2">Private valley tours</li>
+                        <li data-translate="hillFeature3">Romantic cable car rides</li>
+                        <li data-translate="hillFeature4">Cozy bonfire evenings</li>
+                        <li data-translate="hillFeature5">Couple activities</li>
+                    </ul>
+                    <button class="book-btn romantic-btn" data-translate="bookNow">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Romantic Places Section -->
+    <section class="romantic-places">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle" data-translate="romance">Romance</span>
+                <h2 class="section-title" data-translate="romanticDestinations">Romantic Destinations</h2>
+                <p class="section-description" data-translate="romanticDesc">Perfect places for couples to create unforgettable memories</p>
+            </div>
+
+            <div class="romantic-grid">
+                <!-- Udaipur -->
+                <div class="romantic-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="romantic-image">
+                        <img src="https://images.unsplash.com/photo-1599661046289-e31897846e41" alt="Udaipur">
+                        <div class="romantic-overlay">
+                            <div class="heart-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="romantic-content">
+                        <h3 data-translate="udaipur">Udaipur - City of Lakes</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Rajasthan</p>
+                        <p data-translate="udaipurDesc">Venice of the East with stunning palaces, romantic boat rides, and lakeside dining</p>
+                        <div class="romantic-features">
+                            <span><i class="fas fa-heart"></i> <span data-translate="lakeView">Lake Views</span></span>
+                            <span><i class="fas fa-heart"></i> <span data-translate="palaces">Palaces</span></span>
+                            <span><i class="fas fa-heart"></i> <span data-translate="sunsets">Sunsets</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Goa Beaches -->
+                <div class="romantic-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="romantic-image">
+                        <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07" alt="Goa">
+                        <div class="romantic-overlay">
+                            <div class="heart-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="romantic-content">
+                        <h3 data-translate="goaBeaches">Goa - Beach Paradise</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Goa</p>
+                        <p data-translate="goaRomanticDesc">Pristine beaches, candlelight dinners, water sports, and vibrant nightlife</p>
+                        <div class="romantic-features">
+                            <span><i class="fas fa-heart"></i> <span data-translate="beaches">Beaches</span></span>
+                            <span><i class="fas fa-heart"></i> <span data-translate="watersports">Water Sports</span></span>
+                            <span><i class="fas fa-heart"></i> <span data-translate="nightlife">Nightlife</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shimla -->
+                <div class="romantic-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="romantic-image">
+                        <img src="https://images.unsplash.com/photo-1585126289962-c1e2d8e8e1e5" alt="Shimla">
+                        <div class="romantic-overlay">
+                            <div class="heart-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="romantic-content">
+                        <h3 data-translate="shimla">Shimla - Queen of Hills</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Himachal Pradesh</p>
+                        <p data-translate="shimlaDesc">Snow-capped mountains, colonial charm, and cozy hill station romance</p>
+                        <div class="romantic-features">
+                            <span><i class="fas fa-heart"></i> <span data-translate="mountains">Mountains</span></span>
+                            <span><i class="fas fa-heart"></i> <span data-translate="snowfall">Snowfall</span></span>
+                            <span><i class="fas fa-heart"></i> <span data-translate="toyTrain">Toy Train</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Andaman Islands -->
+                <div class="romantic-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="romantic-image">
+                        <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19" alt="Andaman">
+                        <div class="romantic-overlay">
+                            <div class="heart-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="romantic-content">
+                        <h3 data-translate="andaman">Andaman Islands</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Andaman & Nicobar</p>
+                        <p data-translate="andamanDesc">Turquoise waters, white sand beaches, and secluded island paradise</p>
+                        <div class="romantic-features">
+                            <span><i class="fas fa-heart"></i> <span data-translate="islands">Islands</span></span>
+                            <span><i class="fas fa-heart"></i> <span data-translate="snorkeling">Snorkeling</span></span>
+                            <span><i class="fas fa-heart"></i> <span data-translate="privacy">Privacy</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Desert Bonfire Experience -->
+    <section class="bonfire-experience">
+        <div class="container">
+            <div class="bonfire-content">
+                <div class="bonfire-text" data-aos="fade-right">
+                    <span class="section-subtitle" data-translate="magical">Magical</span>
+                    <h2 data-translate="desertBonfire">Desert Bonfire Night</h2>
+                    <p data-translate="bonfireDesc">Experience the magic of Rajasthan's Thar Desert under a blanket of stars. Enjoy traditional music, dance, and a romantic bonfire dinner in luxury desert camps.</p>
+                    
+                    <div class="bonfire-features">
+                        <div class="bonfire-feature">
+                            <i class="fas fa-fire"></i>
+                            <div>
+                                <h4 data-translate="privateBonfire">Private Bonfire</h4>
+                                <p data-translate="privateBonfireDesc">Exclusive bonfire setup for couples</p>
+                            </div>
+                        </div>
+                        <div class="bonfire-feature">
+                            <i class="fas fa-music"></i>
+                            <div>
+                                <h4 data-translate="folkMusic">Folk Music & Dance</h4>
+                                <p data-translate="folkMusicDesc">Live Rajasthani performances</p>
+                            </div>
+                        </div>
+                        <div class="bonfire-feature">
+                            <i class="fas fa-utensils"></i>
+                            <div>
+                                <h4 data-translate="desertDinner">Desert Dinner</h4>
+                                <p data-translate="desertDinnerDesc">Traditional Rajasthani cuisine</p>
+                            </div>
+                        </div>
+                        <div class="bonfire-feature">
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <h4 data-translate="stargazing">Stargazing</h4>
+                                <p data-translate="stargazingDesc">Clear desert skies, millions of stars</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="cta-btn primary" data-translate="bookBonfire">Book Bonfire Experience</button>
+                </div>
+
+                <div class="bonfire-images" data-aos="fade-left">
+                    <div class="bonfire-img-main">
+                        <img src="https://images.unsplash.com/photo-1609137144813-7d9921338f24" alt="Desert Bonfire">
+                    </div>
+                    <div class="bonfire-img-grid">
+                        <img src="https://images.unsplash.com/photo-1599661046289-e31897846e41" alt="Desert Camp">
+                        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5" alt="Desert Night">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food & Culinary Experiences -->
+    <section class="food-experiences">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle" data-translate="taste">Taste</span>
+                <h2 class="section-title" data-translate="culinaryExperiences">Culinary Experiences</h2>
+                <p class="section-description" data-translate="culinaryDesc">Savor authentic Indian flavors and traditional village cuisine</p>
+            </div>
+
+            <div class="food-grid">
+                <!-- Gaon Ka Desi Khana -->
+                <div class="food-card featured" data-aos="fade-up" data-aos-delay="100">
+                    <div class="food-badge">⭐ <span data-translate="featured">Featured</span></div>
+                    <div class="food-image">
+                        <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b" alt="Village Food">
+                        <div class="food-overlay">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                    </div>
+                    <div class="food-content">
+                        <h3 data-translate="gaonKaDesiKhana">Gaon Ka Desi Khana</h3>
+                        <p class="food-subtitle" data-translate="villageExperience">Authentic Village Food Experience</p>
+                        <p data-translate="gaonDesc">Experience authentic Indian village life, traditional cooking methods, and farm-to-table meals prepared by local families in rural settings.</p>
+                        <div class="food-features">
+                            <span><i class="fas fa-check-circle"></i> <span data-translate="traditionalCooking">Traditional Cooking</span></span>
+                            <span><i class="fas fa-check-circle"></i> <span data-translate="villageTour">Village Tour</span></span>
+                            <span><i class="fas fa-check-circle"></i> <span data-translate="culturalShow">Cultural Show</span></span>
+                            <span><i class="fas fa-check-circle"></i> <span data-translate="farmVisit">Farm Visit</span></span>
+                        </div>
+                        <button class="food-btn" data-translate="bookExperience">Book Experience</button>
+                    </div>
+                </div>
+
+                <!-- Street Food Tour -->
+                <div class="food-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="food-image">
+                        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950" alt="Street Food">
+                        <div class="food-overlay">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                    </div>
+                    <div class="food-content">
+                        <h3 data-translate="streetFoodTour">Street Food Tour</h3>
+                        <p class="food-subtitle" data-translate="urbanFlavors">Urban Flavors</p>
+                        <p data-translate="streetDesc">Explore bustling markets and taste iconic street foods like chaat, samosas, and local delicacies with expert guides.</p>
+                        <button class="food-btn" data-translate="bookExperience">Book Experience</button>
+                    </div>
+                </div>
+
+                <!-- Royal Dining -->
+                <div class="food-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="food-image">
+                        <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe" alt="Royal Dining">
+                        <div class="food-overlay">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                    </div>
+                    <div class="food-content">
+                        <h3 data-translate="royalDining">Royal Dining Experience</h3>
+                        <p class="food-subtitle" data-translate="maharajaStyle">Maharaja Style</p>
+                        <p data-translate="royalDesc">Dine like royalty with traditional thali meals served in heritage palaces and forts.</p>
+                        <button class="food-btn" data-translate="bookExperience">Book Experience</button>
+                    </div>
+                </div>
+
+                <!-- Cooking Classes -->
+                <div class="food-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="food-image">
+                        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d" alt="Cooking Class">
+                        <div class="food-overlay">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                    </div>
+                    <div class="food-content">
+                        <h3 data-translate="cookingClasses">Indian Cooking Classes</h3>
+                        <p class="food-subtitle" data-translate="learnCook">Learn & Cook</p>
+                        <p data-translate="cookingDesc">Learn to cook authentic Indian dishes from expert chefs in hands-on cooking sessions.</p>
+                        <button class="food-btn" data-translate="bookExperience">Book Experience</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle" data-translate="testimonials">Testimonials</span>
+                <h2 class="section-title" data-translate="whatTravelersSay">What Our Travelers Say</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stars">★★★★★</div>
+                    <p>"Yatriva made our India trip absolutely magical! Every detail was perfect."</p>
+                    <div class="testimonial-author">
+                        <img src="https://i.pravatar.cc/150?img=1" alt="Sarah">
+                        <div>
+                            <h4>Sarah Johnson</h4>
+                            <span>USA</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stars">★★★★★</div>
+                    <p>"Une expérience inoubliable! Professional guides and amazing destinations."</p>
+                    <div class="testimonial-author">
+                        <img src="https://i.pravatar.cc/150?img=5" alt="Pierre">
+                        <div>
+                            <h4>Pierre Dubois</h4>
+                            <span>France</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stars">★★★★★</div>
+                    <p>"Best travel company! They handled everything perfectly from start to finish."</p>
+                    <div class="testimonial-author">
+                        <img src="https://i.pravatar.cc/150?img=9" alt="Emma">
+                        <div>
+                            <h4>Emma Schmidt</h4>
+                            <span>Germany</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle" data-translate="whyUs">Why Us</span>
+                <h2 class="section-title" data-translate="whyChooseUs">Why Choose Yatriva</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature" data-aos="flip-left" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 data-translate="trustedService">Trusted Service</h3>
+                    <p data-translate="trustedServiceDesc">25+ years of excellence in travel</p>
+                </div>
+                <div class="feature" data-aos="flip-left" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 data-translate="expertGuides">Expert Guides</h3>
+                    <p data-translate="expertGuidesDesc">Professional multilingual guides</p>
+                </div>
+                <div class="feature" data-aos="flip-left" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h3 data-translate="bestPrices">Best Prices</h3>
+                    <p data-translate="bestPricesDesc">Competitive rates guaranteed</p>
+                </div>
+                <div class="feature" data-aos="flip-left" data-aos-delay="400">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 data-translate="support247">24/7 Support</h3>
+                    <p data-translate="support247Desc">Round-the-clock assistance</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Queries Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-wrapper">
+                <!-- Contact Info -->
+                <div class="contact-info" data-aos="fade-right">
+                    <div class="section-header">
+                        <span class="section-subtitle" data-translate="getInTouch">Get In Touch</span>
+                        <h2 class="section-title" data-translate="contactUs">Contact Us</h2>
+                        <p data-translate="contactDesc">We're here to help plan your perfect Indian adventure</p>
+                    </div>
+
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4 data-translate="phoneLabel">Phone</h4>
+                                <p>+91 11 4567 8900 (Delhi Office)</p>
+                                <p>+91 98765 43210 (Mobile)</p>
+                                <span class="availability" data-translate="available247">Available 24/7</span>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4 data-translate="emailLabel">Email</h4>
+                                <p>bookings@yatriva.com</p>
+                                <p>support@yatriva.com</p>
+                                <span class="availability" data-translate="responseTime">Response within 2 hours</span>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4 data-translate="officeLabel">Office</h4>
+                                <p>Yatriva Tours & Travels</p>
+                                <p>Connaught Place, New Delhi - 110001</p>
+                                <p>India</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>WhatsApp</h4>
+                                <p>+91 98765 43210</p>
+                                <span class="availability" data-translate="instantChat">Instant Chat Support</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="emergency-contact">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div>
+                            <h4 data-translate="emergencySupport">24/7 Emergency Travel Support</h4>
+                            <p data-translate="emergencyNumber">Emergency Hotline: +91 11 2345 6789</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Query Form -->
+                <div class="query-form" data-aos="fade-left">
+                    <h3 data-translate="sendQuery">Send Your Query</h3>
+                    <p data-translate="formDesc">Fill out the form and we'll get back to you shortly</p>
+                    
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" required>
+                            <label for="name" data-translate="yourName">Your Name</label>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="email" id="email" required>
+                            <label for="email" data-translate="yourEmail">Your Email</label>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="tel" id="phone" required>
+                            <label for="phone" data-translate="yourPhone">Your Phone</label>
+                        </div>
+
+                        <div class="form-group">
+                            <select id="country" required>
+                                <option value="" disabled selected data-translate="selectCountry">Select Your Country</option>
+                                <option value="usa">🇺🇸 United States</option>
+                                <option value="uk">🇬🇧 United Kingdom</option>
+                                <option value="france">🇫🇷 France</option>
+                                <option value="germany">🇩🇪 Germany</option>
+                                <option value="spain">🇪🇸 Spain</option>
+                                <option value="japan">🇯🇵 Japan</option>
+                                <option value="china">🇨🇳 China</option>
+                                <option value="australia">🇦🇺 Australia</option>
+                                <option value="canada">🇨🇦 Canada</option>
+                                <option value="india">🇮🇳 India</option>
+                                <option value="other">🌍 Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <select id="interest" required>
+                                <option value="" disabled selected data-translate="selectInterest">I'm Interested In</option>
+                                <option data-translate="historicPlaces">Historic Places</option>
+                                <option data-translate="foodTours">Food Tours</option>
+                                <option data-translate="villageExperience">Village Experience</option>
+                                <option data-translate="spiritualTours">Spiritual Tours</option>
+                                <option data-translate="adventureTours">Adventure Tours</option>
+                                <option data-translate="customPackage">Custom Package</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <textarea id="message" rows="4" required></textarea>
+                            <label for="message" data-translate="yourMessage">Your Message</label>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <span data-translate="submitQuery">Submit Query</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Important Information for International Travelers -->
+    <section class="travel-info">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle" data-translate="essential">Essential</span>
+                <h2 class="section-title" data-translate="travelInfo">Travel Information</h2>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-passport"></i>
+                    <h3 data-translate="visaInfo">Visa Information</h3>
+                    <p data-translate="visaDesc">E-visa available for 169+ countries. We assist with visa applications.</p>
+                </div>
+
+                <div class="info-card" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3 data-translate="safetyFirst">Safety First</h3>
+                    <p data-translate="safetyDesc">24/7 support, travel insurance, and emergency assistance included.</p>
+                </div>
+
+                <div class="info-card" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-language"></i>
+                    <h3 data-translate="languageSupport">Language Support</h3>
+                    <p data-translate="languageSupportDesc">Multilingual guides available in 15+ languages.</p>
+                </div>
+
+                <div class="info-card" data-aos="fade-up" data-aos-delay="400">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h3 data-translate="currency">Currency Exchange</h3>
+                    <p data-translate="currencyDesc">We help with currency exchange and accept all major cards.</p>
+                </div>
+
+                <div class="info-card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-wifi"></i>
+                    <h3 data-translate="simCard">SIM Card & WiFi</h3>
+                    <p data-translate="simDesc">Free SIM card with data package for all international guests.</p>
+                </div>
+
+                <div class="info-card" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-utensils"></i>
+                    <h3 data-translate="dietaryNeeds">Dietary Needs</h3>
+                    <p data-translate="dietaryDesc">Vegetarian, vegan, halal, kosher options available everywhere.</p>
+                </div>
+
+                <div class="info-card" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-car"></i>
+                    <h3 data-translate="transportation">Transportation</h3>
+                    <p data-translate="transportDesc">Private AC vehicles, airport pickup/drop included in packages.</p>
+                </div>
+
+                <div class="info-card" data-aos="fade-up" data-aos-delay="400">
+                    <i class="fas fa-hotel"></i>
+                    <h3 data-translate="accommodation">Accommodation</h3>
+                    <p data-translate="accommodationDesc">Handpicked hotels from budget to luxury, all verified and safe.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-translate="siteName">Yatriva</h3>
+                    <p data-translate="footerDesc">Your trusted partner for exploring India's wonders</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="quickLinks">Quick Links</h4>
+                    <ul>
+                        <li><a href="#home" data-translate="home">Home</a></li>
+                        <li><a href="#destinations" data-translate="destinations">Destinations</a></li>
+                        <li><a href="#packages" data-translate="packages">Packages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="contact">Contact</h4>
+                    <p><i class="fas fa-envelope"></i> bookings@yatriva.com</p>
+                    <p><i class="fas fa-phone"></i> +91 11 4567 8900</p>
+                    <p><i class="fas fa-mobile-alt"></i> +91 98765 43210</p>
+                    <p><i class="fab fa-whatsapp"></i> WhatsApp: +91 98765 43210</p>
+                    <p><i class="fas fa-exclamation-circle"></i> <span data-translate="emergency">Emergency:</span> +91 11 2345 6789</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Yatriva. All rights reserved. | <span data-translate="madeWithLove">Made with ❤️ for travelers</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
